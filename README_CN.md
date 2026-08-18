@@ -18,6 +18,7 @@ ResMq，即基于Redis Stream实现的消息队列。这是一个轻量级的消
 - **消息可靠性** :  Lua脚本确保消息从生产者传递到代理。Redis Stream提供了XACK机制，让用户确认收到了消息。消费而没有ACK的消息被添加到Pending队列
 - **自动确认** :  ResMq可以在适当的时机自动进行ACK
 - **死信队列**:  触发某些阈值的消息被放入死消息队列，供开发人员后续处理
+- **失败重试** :  支持配置重试次数和重试延时，消费失败后自动重试以提升消费成功率
 - **消息多播** :  消息可以传递给不同的分组
 - **顺序消费** :  消息可以按顺序消费
 - **消息堆积** :  Redis Stream可以存储消息。开发人员可以设置上限来触发自动剔除策略
@@ -49,6 +50,8 @@ res-mq:
     email-send:
       topic: redis-topic
       group: default-group
+      max-retry-count: 3
+      retry-delay: 1000
     log-service:
       topic: sys-log
       group: default-group

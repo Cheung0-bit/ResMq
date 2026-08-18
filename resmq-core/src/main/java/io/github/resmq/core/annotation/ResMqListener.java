@@ -17,4 +17,8 @@ public @interface ResMqListener {
     String topic() default "";
     /** group of consumption */
     String group() default "";
+    /** set the maximum number of retries when consumption fails, 0 means no retry */
+    int maxRetryCount() default 0;
+    /** set the delay between retries in milliseconds, 0 means no delay */
+    long retryDelay() default 0;
 }
